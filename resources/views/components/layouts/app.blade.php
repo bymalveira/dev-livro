@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="pt-BR">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,9 +18,10 @@
         @endif
     </head>
 
-    <body>
+    <body class="min-h-screen flex flex-col">
         {{-- Navbar --}}
-        <nav class="flex items-center px-6 justify-between w-full bg-blue-700 text-white py-8">
+        <nav class="flex items-center px-6 justify-between w-full bg-blue-700 text-zinc-200 py-8 sticky top-0 z-50">
+            {{-- Logo --}}
             <a
                 href={{ route('home.index') }}
                 class="flex items-center justify-center gap-2 font-semibold"
@@ -29,15 +30,16 @@
                 <spam>Dev Livro</spam>
             </a>
 
+            {{-- Links de navegação --}}
             <ul class="flex items-center justify-center gap-5 font-medium">
-                <li><a href={{ route('home.index') }}>Inicio</a></li>
-                <li><a href="#">Livros</a></li>
+                <li><a @class(['text-white font-semibold underline' => request()->routeIs('home.index')]) href={{ route('home.index') }}>Inicio</a></li>
+                <li><a @class(['text-white font-semibold underline' => request()->routeIs('books.*')]) href={{ route('books.show') }}>Livros</a></li>
                 <li><a href="#">Sobre</a></li>
             </ul>
         </nav>
 
         {{-- Conteúdo principal --}}
-        <main class="w-full h-screen">{{ $slot }}</main>
+        <main class="w-full flex-1">{{ $slot }}</main>
     </body>
 
 </html>
