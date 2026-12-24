@@ -13,7 +13,7 @@ class Book extends Model
     protected function casts(): array
     {
         return [
-            'year_of_publication' => 'decimal:2'
+            'year_of_publication' => 'integer'
         ];
     }
 }

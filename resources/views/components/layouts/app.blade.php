@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="h-full">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+        <title>{{ config('app.name', 'Dev Livro') }}</title>
 
         @fonts
 
@@ -18,28 +18,44 @@
         @endif
     </head>
 
-    <body class="min-h-screen flex flex-col">
+    <body class="min-h-full flex flex-col bg-slate-50 text-slate-900 antialiased font-sans">
         {{-- Navbar --}}
-        <nav class="flex items-center px-6 justify-between w-full bg-blue-700 text-zinc-200 py-8 sticky top-0 z-50">
-            {{-- Logo --}}
-            <a
-                href={{ route('home.index') }}
-                class="flex items-center justify-center gap-2 font-semibold"
-            >
-                <i class="fa-brands fa-leanpub"></i>
-                <spam>Dev Livro</spam>
-            </a>
+        <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+            <nav class="max-w-7xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+                {{-- Logo --}}
+                <a href="{{ route('home.index') }}" class="flex items-center gap-2.5 font-bold text-slate-900 text-lg">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <span>Dev Livro</span>
+                </a>
 
-            {{-- Links de navegação --}}
-            <ul class="flex items-center justify-center gap-5 font-medium">
-                <li><a @class(['text-white font-semibold underline' => request()->routeIs('home.index')]) href={{ route('home.index') }}>Inicio</a></li>
-                <li><a @class(['text-white font-semibold underline' => request()->routeIs('books.*')]) href={{ route('books.show') }}>Livros</a></li>
-                <li><a href="#">Sobre</a></li>
-            </ul>
-        </nav>
+                {{-- Links de navegação --}}
+                <ul class="flex items-center gap-6 font-medium text-sm">
+                    <li>
+                        <a href="{{ route('home.index') }}" @class(['text-indigo-600 font-semibold' => request()->routeIs('home.index'), 'text-slate-600 hover:text-slate-900 transition-colors' => !request()->routeIs('home.index')])>
+                            Início
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('books.index') }}" @class(['text-indigo-600 font-semibold' => request()->routeIs('books.*'), 'text-slate-600 hover:text-slate-900 transition-colors' => !request()->routeIs('books.*')])>
+                            Livros
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
 
         {{-- Conteúdo principal --}}
-        <main class="w-full flex-1">{{ $slot }}</main>
-    </body>
+        <main class="flex-1">
+            {{ $slot }}
+        </main>
 
+        {{-- Footer --}}
+        <footer class="bg-white border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8">
+                <p>&copy; {{ date('Y') }} Dev Livro. Sistema de gerenciamento em Laravel.</p>
+            </div>
+        </footer>
+    </body>
 </html>
