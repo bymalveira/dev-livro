@@ -1,5 +1,3 @@
-@props(['book'])
-
 <x-layouts.app>
     <section class="max-w-4xl mx-auto py-12 px-6 sm:px-8">
         <div class="mb-6">
