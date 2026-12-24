@@ -38,4 +38,9 @@
             @endforeach
         </tbody>
     </table>
+    @if($books->hasPages())
+    <div class="py-2 px-5 border-t border-slate-200 bg-slate-50">
+        {{ $books->links() }}    
+    </div>
+    @endif
 </div>
