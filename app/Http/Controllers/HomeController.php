@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $books = Book::latest()->take(3)->get();
+        $books = Book::with('genre')->latest()->take(3)->get();
 
         return view('index', [
             'books' => $books,

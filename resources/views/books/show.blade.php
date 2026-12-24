@@ -16,7 +16,7 @@
                 <div class="flex-1">
                     @if($book->genre)
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 mb-4">
-                            {{ $book->genre }}
+                            {{ $book->genre->name }}
                         </span>
                     @endif
 

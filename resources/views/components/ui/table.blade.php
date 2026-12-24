@@ -19,7 +19,7 @@
                     <td class="px-6 py-4 text-slate-600">
                         @if($book->genre)
                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
-                                {{ $book->genre }}
+                                {{ $book->genre->name }}
                             </span>
                         @else
                             <span class="text-slate-400">—</span>

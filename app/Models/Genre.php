@@ -8,5 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['name'])]
 class Genre extends Model
 {
-    //
+    public function books()
+    {
+        return $this->hasMany(Book::class);
+    }
 }

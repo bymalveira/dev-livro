@@ -7,7 +7,7 @@
             alt="Capa do livro {{ $book->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
         @if($book->genre)
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-xs">
-                {{ $book->genre }}
+                {{ $book->genre->name }}
             </span>
         @endif
     </div>

@@ -8,7 +8,12 @@ class BookController extends Controller
 {
     public function index()
     {
-        $books = Book::paginate(5);
+        // Eager Loading
+        // Lazy Loading
+
+        // Mais performance
+
+        $books = Book::with('genre')->paginate(5);
 
         return view('books.index', [
             'books' => $books,
@@ -17,6 +22,7 @@ class BookController extends Controller
 
     public function show(Book $book)
     {
+        $book->loadMissing('genre');
         return view('books.show', [
             'book' => $book,
         ]);
