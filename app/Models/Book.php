@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'description', 'author', 'genre', 'year_of_publication'])]
+#[Fillable(['name', 'description', 'author', 'genre_id', 'year_of_publication'])]
 class Book extends Model
 {
     use HasFactory;
