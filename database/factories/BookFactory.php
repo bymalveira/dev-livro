@@ -2,34 +2,20 @@
 
 namespace Database\Factories;
 
-use App\Models\Book;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Book>
- */
 class BookFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
+        $faker = fake('pt_BR');
+
         return [
-            'name' => fake()->sentence(3),
-            'description' => fake()->paragraph(),
-            'author' => fake()->name(),
-            'genre' => fake()->randomElement([
-                'Ficção',
-                'Romance',
-                'Fantasia',
-                'Suspense',
-                'Biografia',
-                'Tecnologia',
-            ]),
-            'year_of_publication' => (int) fake()->year(),
+            'name' => 'Livro ' . ucfirst($faker->words(2, true)),
+            'description' => $faker->realText(150),
+            'author' => $faker->name(),
+            'genre' => $faker->randomElement(['Romance', 'Fantasia', 'Ficção Científica', 'Drama', 'Suspense', 'Biografia']),
+            'year_of_publication' => $faker->numberBetween(1950, (int) date('Y')),
         ];
     }
 }
