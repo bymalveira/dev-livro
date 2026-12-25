@@ -1,9 +1,28 @@
 <x-layouts.app>
     <section class="max-w-4xl mx-auto py-12 px-6 sm:px-8">
-        <div class="mb-6">
-            <a href="{{ route('books.index') }}" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">
+        <div class="mb-6 flex items-center justify-between">
+            <a href="{{ route('books.index') }}" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:underline hover:text-indigo-600 transition-colors">
                 <i class="fa-solid fa-arrow-left"></i> Voltar ao catálogo
             </a>
+
+            <div class="flex items-center justify-center gap-5">
+                <a 
+                    href="{{ route('books.edit', $book->id) }}"
+                    class="px-6 py-2 bg-white border border-green-500 rounded-lg text-green-500 hover:text-green-600 hover:bg-slate-100 font-medium shadow-2xl hover:border-green-600 transition-all duration-300"
+                >
+                    Editar Livro
+                </a>
+
+                <form method="POST" action="{{ route('books.destroy', $book->id) }}">
+                    @csrf
+                    @method('DELETE')
+                    <button 
+                        type="submit"
+                        class="px-6 py-2 bg-white border border-red-500 rounded-lg text-red-500 hover:text-red-600 cursor-pointer hover:bg-slate-100 font-medium shadow-2xl hover:border-red-600 transition-all duration-300">
+                        Excluir Livro
+                    </button>
+                </form>
+            </div>
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden p-8 sm:p-12">

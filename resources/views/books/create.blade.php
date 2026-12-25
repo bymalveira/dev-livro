@@ -16,7 +16,7 @@
                 @csrf
 
                 {{-- Título --}}
-                <x-forms.input name="name" label="Título do Livro" placeholder="Digite o título do livro" required />
+                <x-forms.input name="name" label="Nome do Livro" placeholder="Digite o título do livro" required />
 
                 {{-- Autor --}}
                 <x-forms.input name="author" label="Autor" placeholder="Digite o nome do autor" required />

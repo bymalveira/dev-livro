@@ -29,9 +29,23 @@
                     <td class="px-6 py-4 text-right">
                         <div class="flex items-center justify-end gap-2">
                             <a href="{{ route('books.show', $book) }}"
-                                class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
+                                class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-indigo-50 border border-indigo-700 text-indigo-600 transition-colors">
                                 Ver
                             </a>
+                            <a href="{{ route('books.edit', $book) }}"
+                                class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-indigo-50 border border-green-700 text-green-600 transition-colors">
+                                Editar
+                            </a>
+                            <form method="POST" action="{{ route('books.destroy', $book->id) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button 
+                                    type="submit"
+                                    class="px-3 py-1.5 cursor-pointer rounded-lg text-xs font-medium hover:bg-indigo-50 border border-red-600 text-red-600 transition-colors">
+                                    Excluir
+                                </button>                            
+
+                            </form>
                         </div>
                     </td>
                 </tr>

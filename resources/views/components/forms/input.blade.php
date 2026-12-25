@@ -25,8 +25,9 @@
             'border-zinc-300 focus:border-indigo-500 focus:ring-indigo-500/30' => ! $errors->has($name),
         ]) }}
     >
-
-    @error($name) // Condicional
+    
+    {{-- Condicional --}}
+    @error($name) 
         <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror
 </div>
