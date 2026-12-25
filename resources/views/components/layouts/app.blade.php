@@ -31,14 +31,14 @@
                 </a>
 
                 {{-- Links de navegação --}}
-                <ul class="flex items-center gap-6 font-medium text-sm">
+                <ul class="flex items-center justify-center gap-6 font-medium text-sm">
                     <li>
-                        <a href="{{ route('home.index') }}" @class(['text-indigo-600 font-semibold' => request()->routeIs('home.index'), 'text-slate-600 hover:text-slate-900 transition-colors' => !request()->routeIs('home.index')])>
+                        <a href="{{ route('home.index') }}" @class(['text-indigo-600 font-semibold underline' => request()->routeIs('home.index'), 'text-slate-600 hover:text-slate-900 transition-colors' => !request()->routeIs('home.index')])>
                             Início
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('books.index') }}" @class(['text-indigo-600 font-semibold' => request()->routeIs('books.*'), 'text-slate-600 hover:text-slate-900 transition-colors' => !request()->routeIs('books.*')])>
+                        <a href="{{ route('books.index') }}" @class(['text-indigo-600 font-semibold underline' => request()->routeIs('books.*'), 'text-slate-600 hover:text-slate-900 transition-colors' => !request()->routeIs('books.*')])>
                             Livros
                         </a>
                     </li>
@@ -48,6 +48,25 @@
 
         {{-- Conteúdo principal --}}
         <main class="flex-1">
+            @if (session('success'))
+                <div role="alert" class="max-w-7xl mx-auto mt-10 flex items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-emerald-900 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <svg class="h-5 w-5 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-sm font-medium">{{ session('success') }}</p>
+                    </div>
+
+                    <button type="button" onclick="this.parentElement.remove()" class="rounded-lg p-1 text-emerald-600 hover:bg-emerald-100 hover:text-emerald-800 transition-colors" aria-label="Fechar">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            @endif
+
+
+            
             {{ $slot }}
         </main>
 

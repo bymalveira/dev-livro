@@ -51,7 +51,7 @@ class BookController extends Controller
         }
         
         Book::create($validated);
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')->with('success', 'Livro adicionado com sucesso!');
     }
 
     // Show
@@ -83,7 +83,7 @@ class BookController extends Controller
         }
         
         $book->update($validated);
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')->with('success', 'Livro editado com sucesso!');
     }
 
     public function edit(Book $book)
@@ -98,7 +98,10 @@ class BookController extends Controller
     // Destroy
     public function destroy(Book $book)
     {
+        if ($book->cover) {
+            Storage::delete($book->cover);
+        }
         $book->delete();
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')->with('success', 'Livro excluido com sucesso!');
     }
 }
