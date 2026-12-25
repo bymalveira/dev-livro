@@ -5,6 +5,12 @@
                 <h1 class="text-3xl font-bold text-slate-900 tracking-tight">Catálogo de Livros</h1>
                 <p class="text-sm text-slate-500 mt-1">Explore todos os títulos cadastrados na sua biblioteca.</p>
             </div>
+
+            <div>
+                <a href={{ route('books.create') }} class="inline-block bg-indigo-600 hover:bg-indigo-700 hover:scale-105 px-6 py-2 text-white font-medium rounded-md transition-all duration-300">
+                    + Adicionar Novo Livro
+                </a>
+            </div>
         </header>
 
         @if($books->isEmpty())

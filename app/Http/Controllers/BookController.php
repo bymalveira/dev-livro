@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Genre;
+use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
@@ -13,11 +15,35 @@ class BookController extends Controller
 
         // Mais performance
 
-        $books = Book::with('genre')->paginate(5);
+        $books = Book::with('genre')->orderBy('name')->paginate(5);
 
         return view('books.index', [
             'books' => $books,
         ]);
+    }
+
+    public function create()
+    {
+        $genres = Genre::all();
+        return view('books.create', [
+            'genres' => $genres,
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        // "cover" => null
+
+        $validated = $request->validate([
+            'name' => 'required',
+            'author' => 'required',
+            'genre_id' => 'required|exists:genres,id',
+            'year_of_publication' => 'required',
+            'description' => 'nullable'
+        ]);
+        
+        Book::create($validated);
+        return redirect()->route('books.index');
     }
 
     public function show(Book $book)
