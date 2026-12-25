@@ -34,7 +34,7 @@
                         required />
 
 
-                    <x-forms.input type="number" name="year_of_publication"y min="1000" max="2099" required />
+                    <x-forms.input type="number" name="year_of_publication" label="Ano de publicação" min="1000" max="2099" required />
                 </div>
 
                 {{-- Descrição --}}

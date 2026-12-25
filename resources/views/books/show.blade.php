@@ -9,7 +9,7 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden p-8 sm:p-12">
             <div class="flex flex-col md:flex-row gap-8 items-start">
                 <div class="w-full md:w-1/3 bg-slate-100 rounded-xl overflow-hidden shadow-xs shrink-0">
-                    <img src="https://placehold.co/400x600/4f46e5/ffffff?text={{ urlencode($book->name) }}"
+                    <img src="{{ Storage::url($book->cover) }}"
                         alt="Capa do livro {{ $book->name }}" class="w-full h-auto object-cover">
                 </div>
 

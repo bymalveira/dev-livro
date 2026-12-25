@@ -32,15 +32,18 @@ class BookController extends Controller
 
     public function store(Request $request)
     {
-        // "cover" => null
-
         $validated = $request->validate([
             'name' => 'required',
             'author' => 'required',
             'genre_id' => 'required|exists:genres,id',
             'year_of_publication' => 'required',
-            'description' => 'nullable'
+            'description' => 'nullable',
+            'cover' => 'image|nullable'
         ]);
+
+        if($request->hasFile('cover') && $request->file('cover')->isValid()) {
+            $validated['cover'] = $request->file('cover')->store();
+        }
         
         Book::create($validated);
         return redirect()->route('books.index');

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['name', 'description', 'author', 'genre_id', 'year_of_publication'])]
+#[Fillable(['name', 'description', 'author', 'genre_id', 'year_of_publication', 'cover'])]
 class Book extends Model
 {
     use HasFactory;
@@ -18,7 +18,7 @@ class Book extends Model
         ];
     }
 
-    public function genre()
+    public function genre(): BelongsTo
     {
         return $this->belongsTo(Genre::class);
     }

@@ -3,8 +3,8 @@
 <div class="bg-white rounded-2xl shadow-xs hover:shadow-md transition-all duration-200 border border-slate-200/80 overflow-hidden flex flex-col justify-between group">
     <!-- Imagem da Capa -->
     <div class="w-full h-48 bg-slate-100 overflow-hidden relative">
-        <img src="https://placehold.co/400x300/4f46e5/ffffff?text={{ urlencode($book->name) }}"
-            alt="Capa do livro {{ $book->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+        <img src="{{ Storage::url($book->cover) }}"
+            alt="Capa do livro {{ $book->name }}" class="mx-auto h-full object-center group-hover:scale-105 transition-transform duration-300">
         @if($book->genre)
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-xs">
                 {{ $book->genre->name }}
